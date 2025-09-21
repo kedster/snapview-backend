@@ -17,6 +17,7 @@ SnapView Backend is a serverless API built on Cloudflare's edge infrastructure, 
 - **SQL Database**: Persistent data storage with D1 SQLite-compatible database
 - **Type Safety**: Full TypeScript support with generated types
 - **Local Development**: Local simulation environment for development and testing
+- **Automated CI/CD**: GitHub Actions for continuous integration and deployment
 
 ## 📡 API Endpoints
 
@@ -104,13 +105,34 @@ INSERT INTO comments (author, content) VALUES
 
 ## 🚢 Production Deployment
 
-### Prerequisites for Deployment
+### Automated Deployment (Recommended)
+
+This project includes automated CI/CD using GitHub Actions:
+
+- **Continuous Integration**: Automatically runs type checking, linting, and security audits on every push and pull request
+- **Continuous Deployment**: Automatically deploys to Cloudflare Workers when changes are pushed to the `main` branch
+
+#### Setup Requirements
+
+1. **Configure Cloudflare API Token**:
+   - Create a token at [Cloudflare Dashboard](https://dash.cloudflare.com/profile/api-tokens)
+   - Add it as a GitHub secret named `CLOUDFLARE_API_TOKEN`
+
+2. **Database Configuration**:
+   - Ensure your D1 database ID matches the one in `wrangler.json`
+   - The deployment workflow will automatically apply migrations
+
+📖 **For detailed CI/CD setup instructions, see [docs/CI_CD_SETUP.md](docs/CI_CD_SETUP.md)**
+
+### Manual Deployment
+
+#### Prerequisites for Manual Deployment
 
 1. **Cloudflare Account**: Sign up at [cloudflare.com](https://cloudflare.com)
 2. **Wrangler CLI**: Included in project dependencies
 3. **D1 Database**: Create via Cloudflare dashboard or CLI
 
-### Deployment Steps
+#### Manual Deployment Steps
 
 1. **Authenticate with Cloudflare**:
    ```bash
