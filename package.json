@@ -1,6 +1,6 @@
 {
   "name": "snapview-backend",
-  "description": "Cloudflare's native serverless SQL database.",
+  "description": "Backend for SnapView, a serverless application using Cloudflare Workers and D1 SQL database",
   "cloudflare": {
     "label": "Worker + D1 Database",
     "products": [
