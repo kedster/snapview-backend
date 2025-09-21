@@ -20,7 +20,9 @@ SnapView Backend is a serverless API built on Cloudflare's edge infrastructure, 
 
 ## 📡 API Endpoints
 
-### `GET /`
+### Web Interface
+
+#### `GET /`
 Returns an HTML page displaying comments data from the database.
 
 **Response**: HTML page with comments data visualization
@@ -35,6 +37,159 @@ Returns an HTML page displaying comments data from the database.
 ```
 
 **Database Query**: `SELECT * FROM comments LIMIT 3`
+
+### REST API
+
+#### `GET /api/comments`
+Returns all comments from the database.
+
+**Response**: JSON array of comment objects
+**Content-Type**: `application/json`
+
+**Sample Response**:
+```json
+[
+  {
+    "id": 3,
+    "author": "Max",
+    "content": "Keep up the good work!"
+  },
+  {
+    "id": 2,
+    "author": "Serena",
+    "content": "Great job!"
+  },
+  {
+    "id": 1,
+    "author": "Kristian",
+    "content": "Congrats!"
+  }
+]
+```
+
+#### `GET /api/comments/:id`
+Returns a specific comment by ID.
+
+**Parameters**:
+- `id` (number): Comment ID
+
+**Response**: JSON comment object or error
+**Content-Type**: `application/json`
+
+**Sample Response**:
+```json
+{
+  "id": 1,
+  "author": "Kristian",
+  "content": "Congrats!"
+}
+```
+
+**Error Response** (404):
+```json
+{
+  "error": "NOT_FOUND",
+  "message": "Comment not found"
+}
+```
+
+#### `POST /api/comments`
+Creates a new comment.
+
+**Request Body**:
+```json
+{
+  "author": "string (required)",
+  "content": "string (required)"
+}
+```
+
+**Response**: JSON comment object with generated ID
+**Content-Type**: `application/json`
+**Status**: `201 Created`
+
+**Sample Response**:
+```json
+{
+  "id": 4,
+  "author": "NewUser",
+  "content": "This is a new comment"
+}
+```
+
+#### `PUT /api/comments/:id`
+Updates an existing comment (partial updates supported).
+
+**Parameters**:
+- `id` (number): Comment ID
+
+**Request Body**:
+```json
+{
+  "author": "string (optional)",
+  "content": "string (optional)"
+}
+```
+
+**Response**: JSON updated comment object
+**Content-Type**: `application/json`
+
+**Sample Response**:
+```json
+{
+  "id": 1,
+  "author": "UpdatedAuthor",
+  "content": "Updated content"
+}
+```
+
+#### `DELETE /api/comments/:id`
+Deletes a comment by ID.
+
+**Parameters**:
+- `id` (number): Comment ID
+
+**Response**: JSON confirmation with deleted comment data
+**Content-Type**: `application/json`
+
+**Sample Response**:
+```json
+{
+  "message": "Comment deleted successfully",
+  "deleted": {
+    "id": 4,
+    "author": "DeletedUser",
+    "content": "This comment was deleted"
+  }
+}
+```
+
+### Error Handling
+
+All API endpoints return consistent error responses with appropriate HTTP status codes:
+
+**Error Response Format**:
+```json
+{
+  "error": "ERROR_CODE",
+  "message": "Human readable error message"
+}
+```
+
+**Common Error Codes**:
+- `INVALID_ID` (400): Invalid comment ID format
+- `INVALID_JSON` (400): Malformed JSON request body
+- `MISSING_FIELDS` (400): Required fields missing
+- `NOT_FOUND` (404): Comment not found
+- `METHOD_NOT_ALLOWED` (405): HTTP method not supported
+- `DATABASE_ERROR` (500): Internal database error
+
+### CORS Support
+
+All API endpoints include CORS headers allowing cross-origin requests:
+- `Access-Control-Allow-Origin: *`
+- `Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS`
+- `Access-Control-Allow-Headers: content-type`
 
 ### Database Schema
 
