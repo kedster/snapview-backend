@@ -23,11 +23,11 @@
     "wrangler": "4.12.0"
   },
   "scripts": {
-    "cf-typegen": "wrangler types",
-    "check": "tsc && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev",
-    "predeploy": "wrangler d1 migrations apply DB --remote",
-    "seedLocalD1": "wrangler d1 migrations apply DB --local"
+    "cf-typegen": "npx wrangler types",
+    "check": "tsc && npx wrangler deploy --dry-run",
+    "deploy": "npx wrangler deploy",
+    "dev": "npx wrangler dev",
+    "predeploy": "npx wrangler d1 migrations apply DB --remote",
+    "seedLocalD1": "npx wrangler d1 migrations apply DB --local"
   }
 }
