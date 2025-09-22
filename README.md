@@ -165,17 +165,32 @@ Deletes a comment by ID.
 }
 ```
 
-### Error Handling
+### Error Handling & Logging
 
-All API endpoints return consistent error responses with appropriate HTTP status codes:
+SnapView Backend features comprehensive error handling and structured logging for production debugging and monitoring.
 
-**Error Response Format**:
+**Enhanced Error Response Format**:
 ```json
 {
   "error": "ERROR_CODE",
-  "message": "Human readable error message"
+  "correlationId": "req_1758581342215_x1o58tlcr",
+  "message": "Human readable error message",
+  "details": {
+    "operation": "getComment",
+    "timestamp": "2025-09-22T22:49:02.221Z",
+    "context": {
+      "commentId": 999
+    }
+  }
 }
 ```
+
+**Key Features**:
+- **Correlation IDs**: Every request gets a unique ID for tracking across logs
+- **Structured Logging**: JSON-formatted logs with rich context
+- **Database Operation Logging**: Complete query lifecycle tracking
+- **Request Lifecycle Logging**: Full request flow from start to completion
+- **Enhanced Validation**: Detailed validation error messages
 
 **Common Error Codes**:
 - `INVALID_ID` (400): Invalid comment ID format
@@ -184,6 +199,11 @@ All API endpoints return consistent error responses with appropriate HTTP status
 - `NOT_FOUND` (404): Comment not found
 - `METHOD_NOT_ALLOWED` (405): HTTP method not supported
 - `DATABASE_ERROR` (500): Internal database error
+- `INTERNAL_ERROR` (500): Unexpected system error
+
+**Logging Documentation**: See [LOGGING_AND_ERROR_HANDLING.md](docs/LOGGING_AND_ERROR_HANDLING.md) for detailed information about the logging system.
+
+**Production Debugging**: Use correlation IDs from error responses to trace request flow through logs.
 
 ### CORS Support
 
@@ -406,11 +426,19 @@ npm run cf-typegen
 
 ```
 src/
-├── index.ts          # Main worker entry point
-└── renderHtml.ts     # HTML template rendering
+├── index.ts              # Main worker entry point
+├── commentsController.ts # Comments CRUD operations
+├── utils.ts             # Response utilities
+├── types.ts             # TypeScript type definitions
+├── logger.ts            # Structured logging system
+└── renderHtml.ts        # HTML template rendering
+
+docs/
+├── CI_CD_SETUP.md                    # CI/CD configuration guide
+└── LOGGING_AND_ERROR_HANDLING.md    # Logging and error handling guide
 
 migrations/
-└── 0001_create_comments_table.sql  # Database schema
+└── 0001_create_comments_table.sql   # Database schema
 
 worker-configuration.d.ts  # Auto-generated types
 wrangler.json              # Cloudflare configuration
@@ -427,6 +455,46 @@ npm run check
 npm run dev
 curl http://localhost:8787
 ```
+
+## 📊 Monitoring & Debugging
+
+### Production Monitoring
+
+Monitor your SnapView Backend in production using:
+
+- **Cloudflare Analytics**: View performance metrics and error rates
+- **Structured Logs**: Filter and analyze application logs
+- **Correlation ID Tracking**: Trace specific requests through logs
+
+### Log Analysis
+
+```bash
+# View real-time logs in development
+npm run dev  # Logs appear in console
+
+# View production logs
+npx wrangler tail --format=pretty
+
+# Filter logs by correlation ID
+npx wrangler tail | grep "correlationId: req_123..."
+```
+
+### Debugging Failed Requests
+
+1. **Get correlation ID** from error response
+2. **Search logs** using the correlation ID
+3. **Trace request flow**: request start → database operations → errors → request end
+4. **Analyze context**: check operation details, SQL queries, and error messages
+
+### Error Rate Monitoring
+
+Key metrics to monitor:
+- API error rate by endpoint
+- Database operation success/failure rates
+- Validation error patterns
+- Response time trends
+
+See [LOGGING_AND_ERROR_HANDLING.md](docs/LOGGING_AND_ERROR_HANDLING.md) for detailed logging documentation.
 
 ## 🌟 Contributing
 
