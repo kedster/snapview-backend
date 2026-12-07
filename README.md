@@ -1,23 +1,42 @@
 # SnapView Backend
 
-Backend for SnapView, a serverless application using Cloudflare Workers and D1 SQL database.
+A small Cloudflare Worker that stores comments in D1. The Worker serves a simple HTML view and a TypeScript API for listing, creating, updating, and deleting comments.
 
-## 📋 Project Overview
+## Run it locally
 
-SnapView Backend is a serverless API built on Cloudflare's edge infrastructure, providing data management capabilities for the SnapView application. It leverages:
+Use Node.js 22 or later. From the repository root:
 
-- **Cloudflare Workers**: Serverless compute platform for fast, global execution
-- **D1 Database**: Cloudflare's native SQLite-compatible serverless SQL database
-- **TypeScript**: Type-safe development with full tooling support
+```sh
+npm ci
+npm run seedLocalD1
+npm run dev
+```
 
-## 🚀 Features
+The migration creates the comments table and inserts three sample rows in the local D1 database. Open [localhost:8787](http://localhost:8787/) to see them.
 
-- **Serverless Architecture**: Zero cold starts with Cloudflare Workers
-- **Global Distribution**: Deployed to Cloudflare's edge network for low latency
-- **SQL Database**: Persistent data storage with D1 SQLite-compatible database
-- **Type Safety**: Full TypeScript support with generated types
-- **Local Development**: Local simulation environment for development and testing
-- **Automated CI/CD**: GitHub Actions for continuous integration and deployment
+## Create and read a comment
+
+With the Worker running, use a second terminal. These commands use Bash syntax.
+
+```sh
+curl -fsS -X POST http://localhost:8787/api/comments \
+  -H 'Content-Type: application/json' \
+  --data '{"author":"Local demo","content":"D1 round trip"}'
+```
+
+On a fresh local database, the response is HTTP 201 with this JSON.
+
+```json
+{"id":4,"author":"Local demo","content":"D1 round trip"}
+```
+
+Fetch the same row using the ID returned by the POST.
+
+```sh
+curl -fsS http://localhost:8787/api/comments/4
+```
+
+`npm run check` type-checks the Worker and runs a deployment dry run. The demo's write routes are open, so add authentication before exposing them to the internet.
 
 ## 📡 API Endpoints
 
@@ -211,43 +230,7 @@ INSERT INTO comments (author, content) VALUES
     ('Max', 'Keep up the good work!');
 ```
 
-## 🛠️ Development Setup
-
-### Prerequisites
-
-- **Node.js** (v16 or higher)
-- **npm** or **yarn** package manager
-- **Cloudflare Account** (for deployment)
-
-### Local Development
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/kedster/snapview-backend.git
-   cd snapview-backend
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Set up local database**:
-   ```bash
-   npm run seedLocalD1
-   ```
-   This applies database migrations and seeds the local D1 database with sample data.
-
-4. **Start development server**:
-   ```bash
-   npm run dev
-   ```
-   Server will be available at `http://localhost:8787`
-
-5. **Verify setup**:
-   Visit `http://localhost:8787` to see the comments data displayed in HTML format.
-
-### Available Scripts
+## Development commands
 
 | Command | Description |
 |---------|-------------|
