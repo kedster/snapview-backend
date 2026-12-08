@@ -38,7 +38,7 @@ curl -fsS http://localhost:8787/api/comments/4
 
 `npm run check` type-checks the Worker and runs a deployment dry run. The demo's write routes are open, so add authentication before exposing them to the internet.
 
-## 📡 API Endpoints
+## API Endpoints
 
 ### Web Interface
 
@@ -241,7 +241,7 @@ INSERT INTO comments (author, content) VALUES
 | `npm run predeploy` | Apply database migrations to remote D1 instance |
 | `npm run cf-typegen` | Generate TypeScript types from Cloudflare bindings |
 
-## 🚢 Production Deployment
+## Production Deployment
 
 ### Automated Deployment (Recommended)
 
@@ -260,7 +260,7 @@ This project includes automated CI/CD using GitHub Actions:
    - Ensure your D1 database ID matches the one in `wrangler.json`
    - The deployment workflow will automatically apply migrations
 
-📖 **For detailed CI/CD setup instructions, see [docs/CI_CD_SETUP.md](docs/CI_CD_SETUP.md)**
+**For detailed CI/CD setup instructions, see [docs/CI_CD_SETUP.md](docs/CI_CD_SETUP.md)**
 
 ### Manual Deployment
 
@@ -317,7 +317,7 @@ Main configuration file for Cloudflare Workers deployment:
 }
 ```
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 ┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
@@ -339,7 +339,7 @@ Main configuration file for Cloudflare Workers deployment:
 - **`migrations/`**: Database schema and seed data
 - **`worker-configuration.d.ts`**: Auto-generated TypeScript definitions
 
-## 📊 Database Management
+## Database Management
 
 ### Migrations
 
@@ -374,7 +374,7 @@ npx wrangler d1 execute snapview-db --command="SELECT * FROM comments;"
 npx wrangler d1 export snapview-db --output=backup.sql
 ```
 
-## 🔧 Development
+## Development
 
 ### Type Safety
 
@@ -411,7 +411,7 @@ npm run dev
 curl http://localhost:8787
 ```
 
-## 🌟 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature-name`
@@ -420,13 +420,13 @@ curl http://localhost:8787
 5. Push to branch: `git push origin feature-name`
 6. Create a Pull Request
 
-## 📚 Additional Resources
+## Additional Resources
 
 - [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
 - [D1 Database Documentation](https://developers.cloudflare.com/d1/)
 - [Wrangler CLI Reference](https://developers.cloudflare.com/workers/wrangler/)
 - [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 
-## 📄 License
+## License
 
 This project is part of the SnapView application suite.
